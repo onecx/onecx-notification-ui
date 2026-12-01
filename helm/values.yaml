@@ -19,7 +19,7 @@ app:
           remoteName: onecx-notification
           tagName: ocx-notification-component
         notification-connector:
-          exposedModule: "./NotificationConnectorComponent"
+          exposedModule: "./OneCXNotificationConnectorComponent"
           description: "Provides notification connection"
           type: COMPONENT
           technology: WEBCOMPONENTMODULE

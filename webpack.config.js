@@ -6,7 +6,7 @@ const config = withModuleFederationPlugin({
   filename: 'remoteEntry.js',
   exposes: {
     './OneCXNotificationModule': './src/main.ts',
-    './NotificationConnectorComponent':
+    './OneCXNotificationConnectorComponent':
       './src/app/remotes/notification-connector/notification-connector.component.main.ts'
   },
   shared: share({

@@ -84,7 +84,7 @@ export class OneCXNotificationConnectorComponent implements ocxRemoteComponent, 
   }
   private readonly authService = inject(AuthProxyService)
   private readonly userService = inject(UserService)
-  private readonly logger = createLogger('NotificationConnectorComponent')
+  private readonly logger = createLogger('OneCXNotificationConnectorComponent')
 
   @Input() set ocxRemoteComponentConfig(config: RemoteComponentConfig) {
     this.ocxInitRemoteComponent(config)
