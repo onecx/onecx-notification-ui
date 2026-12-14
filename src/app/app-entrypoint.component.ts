@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core'
+import { RouterOutlet } from '@angular/router'
 import { TranslateService } from '@ngx-translate/core'
 import { PrimeNG } from 'primeng/config'
 import { merge, mergeMap } from 'rxjs'
@@ -6,7 +7,9 @@ import { merge, mergeMap } from 'rxjs'
 @Component({
   selector: 'app-root',
   templateUrl: './app-entrypoint.component.html',
-  standalone: false
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [RouterOutlet]
 })
 export class AppEntrypointComponent implements OnInit {
   private readonly translateService = inject(TranslateService)
@@ -16,7 +19,7 @@ export class AppEntrypointComponent implements OnInit {
     merge(
       this.translateService.onLangChange,
       this.translateService.onTranslationChange,
-      this.translateService.onDefaultLangChange
+      this.translateService.onFallbackLangChange
     )
       .pipe(mergeMap(() => this.translateService.get('primeng')))
       .subscribe((res) => this.config.setTranslation(res))

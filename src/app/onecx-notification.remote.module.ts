@@ -1,4 +1,4 @@
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { DoBootstrap, Injector, isDevMode, NgModule, inject, provideAppInitializer } from '@angular/core'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { Router, RouterModule } from '@angular/router'
@@ -6,19 +6,19 @@ import { Actions, EffectsModule, EffectsRunner, EffectSources } from '@ngrx/effe
 import { StoreRouterConnectingModule } from '@ngrx/router-store'
 import { StoreModule } from '@ngrx/store'
 import { StoreDevtoolsModule } from '@ngrx/store-devtools'
-import { MissingTranslationHandler, TranslateLoader, TranslateModule } from '@ngx-translate/core'
+import { provideMissingTranslationHandler, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core'
 
-import { AngularAcceleratorMissingTranslationHandler, AngularAcceleratorModule } from '@onecx/angular-accelerator'
+import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import { AngularAuthModule } from '@onecx/angular-auth'
-import { initializeRouter, createAppEntrypoint } from '@onecx/angular-webcomponents'
-
 import { AppStateService, ConfigurationService } from '@onecx/angular-integration-interface'
 import {
-  createTranslateLoader,
-  provideTranslationPathFromMeta,
-  provideThemeConfig,
-  provideAngularUtils
+  MultiLanguageMissingTranslationHandler,
+  OnecxTranslateLoader,
+  provideAngularUtils,
+  provideTranslationPathFromMeta
 } from '@onecx/angular-utils'
+import { provideThemeConfig } from '@onecx/angular-utils/theme/primeng'
+import { initializeRouter, createAppEntrypoint } from '@onecx/angular-webcomponents'
 
 import { Configuration } from 'src/app/shared/generated'
 import { apiConfigProvider } from 'src/app/shared/utils/apiConfigProvider.utils'
@@ -32,9 +32,9 @@ const effectProvidersForWorkaround = [EffectsRunner, EffectSources, Actions]
 effectProvidersForWorkaround.forEach((p) => (p.ɵprov.providedIn = null))
 
 @NgModule({
-  declarations: [AppEntrypointComponent],
   imports: [
     AngularAcceleratorModule,
+    AppEntrypointComponent,
     RouterModule.forRoot(routes),
     BrowserAnimationsModule,
     AngularAuthModule,
@@ -47,18 +47,6 @@ effectProvidersForWorkaround.forEach((p) => (p.ɵprov.providedIn = null))
       autoPause: true, // Pauses recording actions and state changes when the extension window is not open
       trace: false, //  If set to true, will include stack trace for every dispatched action, so you can see it in trace tab jumping directly to that part of code
       traceLimit: 75 // maximum stack trace frames to be stored (in case trace option was provided as true)
-    }),
-    TranslateModule.forRoot({
-      isolate: true,
-      loader: {
-        provide: TranslateLoader,
-        useFactory: createTranslateLoader,
-        deps: [HttpClient]
-      },
-      missingTranslationHandler: {
-        provide: MissingTranslationHandler,
-        useClass: AngularAcceleratorMissingTranslationHandler
-      }
     })
   ],
   exports: [],
@@ -69,6 +57,11 @@ effectProvidersForWorkaround.forEach((p) => (p.ɵprov.providedIn = null))
       deps: [ConfigurationService, AppStateService]
     },
     provideHttpClient(withInterceptorsFromDi()),
+    provideTranslateService({
+      defaultLanguage: 'en',
+      loader: provideTranslateLoader(OnecxTranslateLoader),
+      missingTranslationHandler: provideMissingTranslationHandler(MultiLanguageMissingTranslationHandler)
+    }),
     provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
     provideAppInitializer(() => {
       const initializerFn = initializeRouter(inject(Router), inject(AppStateService))
