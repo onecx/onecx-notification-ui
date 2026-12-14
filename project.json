@@ -60,6 +60,7 @@
               "maximumError": "10kb"
             }
           ],
+          "extractLicenses": false,
           "outputHashing": "all",
           "fileReplacements": [
             {
