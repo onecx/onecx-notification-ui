@@ -19,7 +19,6 @@ import {
   provideThemeConfig,
   provideAngularUtils
 } from '@onecx/angular-utils'
-import { ShellCoreModule } from '@onecx/shell-core'
 
 import { Configuration } from 'src/app/shared/generated'
 import { apiConfigProvider } from 'src/app/shared/utils/apiConfigProvider.utils'
@@ -39,7 +38,6 @@ effectProvidersForWorkaround.forEach((p) => (p.ɵprov.providedIn = null))
     RouterModule.forRoot(routes),
     BrowserAnimationsModule,
     AngularAuthModule,
-    ShellCoreModule,
     StoreModule.forRoot(reducers, { metaReducers }),
     EffectsModule.forRoot(effectProvidersForWorkaround),
     StoreRouterConnectingModule.forRoot(),

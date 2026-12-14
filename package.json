@@ -70,7 +70,6 @@
     "@onecx/integration-interface": "^6.17.0",
     "@onecx/ngrx-accelerator": "^6.17.0",
     "@onecx/nx-plugin": "6.2.0",
-    "@onecx/shell-core": "^6.17.0",
     "@primeng/themes": "^19.0.6",
     "@types/sockjs-client": "^1.5.4",
     "@webcomponents/webcomponentsjs": "^2.8.0",
